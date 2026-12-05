@@ -6,6 +6,8 @@ A session-based, secure and lifecycle-aware Flutter plugin for the Android **SMS
 [![pub points](https://img.shields.io/pub/points/sms_consent_kit)](https://pub.dev/packages/sms_consent_kit/score)
 [![CI](https://github.com/emirkanacar/sms_consent_kit/actions/workflows/ci.yml/badge.svg)](https://github.com/emirkanacar/sms_consent_kit/actions/workflows/ci.yml)
 
+<img src="https://raw.githubusercontent.com/emirkanacar/sms_consent_kit/main/doc/demo.gif" width="320" alt="The example app's sign-in demo: an SMS arrives, the user taps Allow, and the code is filled in">
+
 ## Install
 
 ```bash
