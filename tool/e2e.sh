@@ -3,7 +3,9 @@
 #
 # Drives the example app with adb: taps buttons found in the UI hierarchy,
 # sends SMS and reads the results the app prints. Needs one connected device
-# with Google Play services (or set ANDROID_SERIAL), adb and python3.
+# with Google Play services (or set ANDROID_SERIAL), adb and python3. On a
+# device without Play services (an AOSP "default" emulator image, a Huawei
+# HMS phone) only m07 runs; it is skipped everywhere else.
 #
 # On an emulator the SMS goes through the emulator console. On a real device
 # the script prints each SMS and waits until you have sent it from another
@@ -331,6 +333,17 @@ m13_old_sms_new_session() {
   fi
 }
 
+# Devices without Play services only (AOSP image, HMS phone).
+m07_no_play_services() {
+  ((gms)) && { echo "    skipped: needs a device without Play services"; return 0; }
+  launch
+  expect_text "Support: SmsConsentSupport.unsupported(playServicesUnavailable)"
+  tap "Request code"
+  expect_text "Result: SmsConsentUnsupported(playServicesUnavailable)"
+  expect_no_sheet 5
+  app_alive || fail "the app process died"
+}
+
 # Real devices only: the emulator console cannot send from a contact.
 m08_sender_in_contacts() {
   ((emulator)) && { echo "    skipped: needs a real device"; return 0; }
@@ -355,6 +368,7 @@ ALL=(
   m09_two_sms
   m10_dont_keep_activities
   m13_old_sms_new_session
+  m07_no_play_services
   m08_sender_in_contacts
 )
 
@@ -366,6 +380,8 @@ if [[ -z "${ANDROID_SERIAL:-}" ]] && [[ "$(adb devices | grep -c $'\tdevice$')" 
 fi
 emulator=0
 is_emulator && emulator=1
+gms=0
+[[ -n "$(adb shell pm path com.google.android.gms 2>/dev/null | tr -d '\r')" ]] && gms=1
 echo "Device: $(adb shell getprop ro.product.model | tr -d '\r'), Android $(adb shell getprop ro.build.version.release | tr -d '\r')"
 
 if ((build)); then
@@ -381,6 +397,10 @@ if ((${#selected[@]})); then
   done
 else
   run=("${ALL[@]}")
+fi
+if ((!gms)); then
+  echo "No Play services on this device: running m07 only."
+  run=(m07_no_play_services)
 fi
 
 for name in "${run[@]}"; do
