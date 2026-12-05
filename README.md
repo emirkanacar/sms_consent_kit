@@ -2,6 +2,8 @@
 
 A session-based, secure and lifecycle-aware Flutter plugin for the Android **SMS User Consent API**.
 
+[![pub package](https://img.shields.io/pub/v/sms_consent_kit.svg)](https://pub.dev/packages/sms_consent_kit)
+[![pub points](https://img.shields.io/pub/points/sms_consent_kit)](https://pub.dev/packages/sms_consent_kit/score)
 [![CI](https://github.com/emirkanacar/sms_consent_kit/actions/workflows/ci.yml/badge.svg)](https://github.com/emirkanacar/sms_consent_kit/actions/workflows/ci.yml)
 
 ## Install
