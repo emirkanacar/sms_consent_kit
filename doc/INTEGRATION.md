@@ -4,7 +4,7 @@
 
 ```yaml
 dependencies:
-  sms_consent_kit: ^0.1.0
+  sms_consent_kit: ^1.0.0
 ```
 
 ### Android requirements (planned)

@@ -11,7 +11,7 @@ You will get a response within 7 days of the report.
 
 ## Supported versions
 
-Before `1.0.0`, only the latest published version is supported.
+Security fixes go to the latest `1.x` release.
 
 ## Threat model
 

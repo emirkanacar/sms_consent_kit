@@ -2,7 +2,7 @@ name: sms_consent_kit
 description: >-
   Session-based, lifecycle-aware and secure Android SMS User Consent API
   plugin for one-time code (OTP) autofill.
-version: 0.1.0
+version: 1.0.0
 repository: https://github.com/emirkanacar/sms_consent_kit
 issue_tracker: https://github.com/emirkanacar/sms_consent_kit/issues
 documentation: https://github.com/emirkanacar/sms_consent_kit/tree/main/doc
