@@ -2,6 +2,7 @@
 
 ## 0.1.0-dev.1
 
+- `tool/e2e.sh`: `m08_sender_in_contacts` records whether a sheet appears instead of failing; on a Samsung SM-S931B (Android 17) it does, unlike Google's documentation (EC-20).
 - `tool/e2e.sh`: new `m07_no_play_services` scenario for devices without Play services (verified on an AOSP emulator).
 - Phase 4 hardening: 1000-session leak checks in Kotlin (real receiver registry) and Dart, LeakCanary in the example debug build, `tool/e2e.sh` (adb-driven checks on the release build). Verified that R8 needs no consumer rules.
 - Phase 3 ergonomics: `OtpExtractor` (`auto`, `digits`, `regex`, `keyword`, custom subclasses; amount/date/phone filtering, non-ASCII digits), `SmsConsentReceived.code`, `SmsConsentScope` (route awareness, `restart()`, `enabled`, `of` / `maybeOf`). `start` / `requestCode` take an `extractor`.

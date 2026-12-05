@@ -96,6 +96,7 @@ Each entry: **Scenario → Risk → Solution → Test.** The codes (`EC-xx`) are
 ### EC-20 — The SMS format does not trigger the API
 - **Rules (Google):** The message must contain a 4–10 character alphanumeric code with at least one digit; the sender must **not be in the user's contacts**; the SMS must arrive **after** listening starts.
 - **Solution:** Documentation (INTEGRATION.md – backend guide). The library returns `TimedOut` in this case.
+- **Observed (M-08):** The contacts rule is not applied everywhere. On a Samsung SM-S931B (Android 17, Play services 26.46) an SMS from a saved contact (shown by name in Samsung Messages) still opened the consent sheet. Apps must handle both outcomes: a sheet for a contact's SMS, or none and `TimedOut`.
 
 ### EC-21 — Alphanumeric sender ID (e.g. "MYBANK")
 - **Solution:** `senderPhoneNumber` only makes sense with phone numbers; pass `null` for alphanumeric senders. Documented, plus an assert in debug mode if an alphanumeric value is passed.

@@ -80,10 +80,10 @@ adb shell dumpsys activity broadcasts | grep -A3 sms_consent_kit_example
 | M-05 | Tap "Deny" on the sheet | `Denied` | `m05_denied` |
 | M-06 | Hot restart while a session is active, then send the SMS | No sheet, no crash | manual: `flutter run`, start a session, `kill -USR2 <pid>` |
 | M-07 | Device without Play services (Huawei HMS; approximated by an AOSP emulator image) | `checkSupport` and `start` report `Unsupported(playServicesUnavailable)`, no sheet, no crash | `m07_no_play_services` (runs only on a device without Play services) |
-| M-08 | Sender saved in contacts | No sheet, `TimedOut` | manual |
+| M-08 | Sender saved in contacts | Per Google: no sheet, `TimedOut`. Not applied on every device (EC-20); the behavior is recorded | `m08_sender_in_contacts` (real devices only): records whether a sheet appeared |
 | M-09 | Two SMS back to back | Sheet for the first; the second needs `restart()` | `m09_two_sms` |
 | M-10 | "Developer options → Don't keep activities" on while the sheet is open | No crash; the result either arrives or is dropped | `m10_dont_keep_activities` |
-| M-11 | Split screen | The sheet is visible, the result arrives | manual |
+| M-11 | Split screen | The sheet is visible, the result arrives | manual: split screen with another app, "Request code", send the SMS, allow |
 | M-12 | Release build (R8) | The whole flow works | `m12_received` (all scenarios run on the release build) |
 | M-13 | Old session cancelled, new session on a new screen, the old SMS arrives | EC-02 behavior is recorded | `m13_old_sms_new_session`: the new session receives the SMS (EC-02) |
 
@@ -108,7 +108,11 @@ Last run: Android 15 (API 35) Google Play emulator, Play Services 26.45:
 hot restart the receiver was gone, the SMS showed no sheet, no crash.
 M-07 passed on an Android 15 (API 35) AOSP emulator without Play services
 (`system-images;android-35;default;arm64-v8a`); a real Huawei HMS device is
-still untested. M-08 and M-11 are still open, as is the device list below.
+still untested. M-08 on a Samsung SM-S931B (Android 17, Play services
+26.46): the consent sheet **did** open for an SMS from a saved contact,
+unlike Google's documentation (EC-20). M-11 passed on the same phone in
+split screen: the sheet showed and `Received: code=482913` arrived. Still
+open: the device list below.
 
 ### Device / OS coverage (minimum)
 

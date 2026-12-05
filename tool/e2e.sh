@@ -351,9 +351,16 @@ m08_sender_in_contacts() {
   tap "Request code"
   sleep 1
   sms "$CODE_SMS" "from a number saved in this device's contacts"
-  expect_no_sheet 15
-  echo "    waiting for the 2 minute timeout"
-  expect_text "Result: SmsConsentTimedOut()" 130
+  # Google documents no sheet for a contact's SMS, but not every device
+  # applies that rule (EC-20). Recorded, not a failure.
+  if wait_sheet 15; then
+    tap "$DENY"
+    expect_text "Result: SmsConsentDenied()"
+    echo "    recorded: a consent sheet appeared for the contact's SMS (EC-20)"
+  else
+    echo "    recorded: no sheet; waiting for the 2 minute timeout"
+    expect_text "Result: SmsConsentTimedOut()" 130
+  fi
 }
 
 ALL=(
