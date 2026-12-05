@@ -89,6 +89,9 @@ class SmsConsentScope extends StatefulWidget {
 
 /// State of [SmsConsentScope]; reach it with [SmsConsentScope.of].
 class SmsConsentScopeState extends State<SmsConsentScope> {
+  /// Created by [SmsConsentScope.createState]; use [SmsConsentScope.of].
+  SmsConsentScopeState();
+
   SmsConsentSession? _session;
 
   /// A start is due as soon as the scope is enabled and visible.

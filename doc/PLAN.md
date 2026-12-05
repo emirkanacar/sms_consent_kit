@@ -73,6 +73,7 @@ Taken: `sms_consent`, `sms_user_consent`, `otp_consent`.
 - pub.dev score check (`dart pub publish --dry-run`, `pana`)
 - CHANGELOG, API doc comments (`///`), README GIF
 - `0.1.0` release
+- **Status:** Ready to publish. Example sign-in flow with `FakeOtpBackend`; `pana` 160/160; `dart pub publish --dry-run` clean; version 0.1.0. README GIF not recorded yet.
 
 ## 4. Technical decisions (ADR summary)
 

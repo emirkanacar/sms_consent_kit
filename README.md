@@ -4,7 +4,13 @@ A session-based, secure and lifecycle-aware Flutter plugin for the Android **SMS
 
 [![CI](https://github.com/emirkanacar/sms_consent_kit/actions/workflows/ci.yml/badge.svg)](https://github.com/emirkanacar/sms_consent_kit/actions/workflows/ci.yml)
 
-> Status: **Phase 4 (hardening).** The full public API works: `SmsConsent`, `OtpExtractor` and `SmsConsentScope`; the release build passes the emulator checks in `tool/e2e.sh`. The first release follows. The design lives in `doc/`; progress follows the phases in `doc/PLAN.md`.
+## Install
+
+```bash
+flutter pub add sms_consent_kit
+```
+
+Requires Android minSdk 24. No permissions or manifest changes are needed. Set up your SMS format and backend as in [doc/INTEGRATION.md](doc/INTEGRATION.md).
 
 ## Why another package?
 

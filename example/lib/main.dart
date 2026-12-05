@@ -1,6 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:sms_consent_kit/sms_consent_kit.dart';
 
+import 'fake_backend.dart';
+import 'sign_in_flow.dart';
+
 void main() {
   runApp(const ExampleApp());
 }
@@ -30,6 +33,7 @@ class ConsentDemoPage extends StatefulWidget {
 
 class _ConsentDemoPageState extends State<ConsentDemoPage> {
   final List<String> _log = <String>[];
+  final FakeOtpBackend _backend = FakeOtpBackend();
   SmsConsentSession? _session;
 
   @override
@@ -79,23 +83,31 @@ class _ConsentDemoPageState extends State<ConsentDemoPage> {
         children: [
           Padding(
             padding: const EdgeInsets.all(16),
-            child: Row(
+            child: Wrap(
+              spacing: 12,
+              runSpacing: 8,
               children: [
                 FilledButton(
                   onPressed: active ? null : _request,
                   child: const Text('Request code'),
                 ),
-                const SizedBox(width: 12),
                 OutlinedButton(
                   onPressed: active ? () => _session?.cancel() : null,
                   child: const Text('Cancel'),
                 ),
-                const SizedBox(width: 12),
                 TextButton(
                   onPressed: () => Navigator.of(context).push(
                     MaterialPageRoute<void>(builder: (_) => const OtpPage()),
                   ),
                   child: const Text('OTP page'),
+                ),
+                TextButton(
+                  onPressed: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => PhonePage(backend: _backend),
+                    ),
+                  ),
+                  child: const Text('Sign-in demo'),
                 ),
               ],
             ),

@@ -1,17 +1,15 @@
 # Changelog
 
-## 0.1.0-dev.1
+## 0.1.0
 
-- `tool/e2e.sh`: `m08_sender_in_contacts` records whether a sheet appears instead of failing; on a Samsung SM-S931B (Android 17) it does, unlike Google's documentation (EC-20).
-- `tool/e2e.sh`: new `m07_no_play_services` scenario for devices without Play services (verified on an AOSP emulator).
-- Phase 4 hardening: 1000-session leak checks in Kotlin (real receiver registry) and Dart, LeakCanary in the example debug build, `tool/e2e.sh` (adb-driven checks on the release build). Verified that R8 needs no consumer rules.
-- Phase 3 ergonomics: `OtpExtractor` (`auto`, `digits`, `regex`, `keyword`, custom subclasses; amount/date/phone filtering, non-ASCII digits), `SmsConsentReceived.code`, `SmsConsentScope` (route awareness, `restart()`, `enabled`, `of` / `maybeOf`). `start` / `requestCode` take an `extractor`.
-- Phase 2 Dart core: `SmsConsent` (`checkSupport`, `start`, `requestCode`, `cancel`), `SmsConsentSession` (state, events, a `result` that never throws), sealed `SmsConsentResult`, `SmsConsentOptions` (`ConflictPolicy`, `BackgroundPolicy`), Dart watchdog, `PigeonTransport` and `UnsupportedTransport`. The native engine now ignores a `cancel` that overtakes its `start`.
-- Phase 1 Kotlin core: `SmsConsentEngine` session state machine (single active session, timeout clamped to 5 minutes, background policies, orphan timeout), `ConsentReceiver` (`RECEIVER_EXPORTED` + `SEND_PERMISSION`, stale-broadcast guard), `ConsentIntentGuard`, Pigeon host API wiring. New error code `launchFailed`.
-- Plugin manifest declares a `<queries>` entry for Play Services (Android 11+ package visibility).
-- Build: applies the Kotlin Gradle plugin only on AGP < 9, so consumer apps on AGP 8 compile.
-- Build: on Kotlin Gradle plugin < 2.2, skips the metadata version check for this module (current Play Services jars carry Kotlin 2.3 metadata).
-- Phase 0 skeleton: Pigeon schema (`pigeon/messages.dart`) and the generated Dart/Kotlin bridge.
-- Android plugin skeleton (`SmsConsentPlugin`), minSdk 24.
-- CI: format, analyze, tests, Pigeon freshness check, release APK, Kotlin tests, compatibility with older Flutter versions.
-- Design documents: architecture, API, edge-case catalog, integration, security, test plan.
+First release.
+
+- `SmsConsent`: `checkSupport`, `start`, `requestCode`, `cancel`. One active session at a time (`ConflictPolicy`), timeout up to 5 minutes, a Dart watchdog so every session ends.
+- `SmsConsentSession`: state, events and a `result` that never throws.
+- Sealed `SmsConsentResult`: `Received` (with the extracted `code`), `Denied`, `TimedOut`, `Cancelled`, `Unsupported`, `Failed`.
+- `SmsConsentOptions` with `BackgroundPolicy` (default: show the consent sheet when the app returns within 30 s).
+- `OtpExtractor`: `auto`, `digits`, `regex`, `keyword` and custom subclasses; ignores amounts, dates and phone numbers; handles non-ASCII digits.
+- `SmsConsentScope`: listens only while its route is visible; `restart()`, `enabled`, `of` / `maybeOf`.
+- Android: `RECEIVER_EXPORTED` receiver guarded by the Play services `SEND_PERMISSION`, consent intent validated before launch (Unsafe Intent safe), per-engine state, no orphan listeners after hot restart. minSdk 24; builds with AGP 8 and 9 and Kotlin 1.x and 2.x consumers. No R8 rules needed.
+- Devices without Play services report `Unsupported(playServicesUnavailable)`; other platforms report `Unsupported(platform)`.
+- Example app with a sign-in flow against a fake backend; `tool/e2e.sh` device checks.
